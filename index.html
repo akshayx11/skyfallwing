@@ -50,6 +50,15 @@
           "playMode": "SinglePlayer"
         },
         {
+          "@type": "VideoObject",
+          "name": "STARFALL WING — Official Launch Trailer",
+          "description": "Watch the story of Aether Colony, Overlord Vexus, Kael, Nova, Bip, and the five bosses of Starfall Wing.",
+          "thumbnailUrl": "https://akshayx11.github.io/skyfallwing/assets/trailer-poster.jpg",
+          "contentUrl": "https://akshayx11.github.io/skyfallwing/assets/trailer.mp4",
+          "uploadDate": "2026-12-23",
+          "duration": "PT26S"
+        },
+        {
           "@type": "FAQPage",
           "mainEntity": [
             {
@@ -121,6 +130,7 @@
         <span></span><span></span><span></span>
       </button>
       <div class="nav-links">
+        <a href="#trailer" data-nav>Trailer</a>
         <a href="#comic" data-nav>Comic</a>
         <a href="#worlds" data-nav>Worlds</a>
         <a href="#characters" data-nav>Cast</a>
@@ -132,6 +142,7 @@
 
   <!-- Full-height Mobile Navigation Panel -->
   <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#trailer">Launch Trailer</a>
     <a href="#comic">Animated Comic</a>
     <a href="#worlds">Worlds &amp; Sectors</a>
     <a href="#characters">Crew &amp; Bosses</a>
@@ -151,8 +162,8 @@
           Pilot Starfall Wing across 13 pixel arcade stages, defeat Overlord Vexus and his fleet, and bring light back to Aether Colony.
         </p>
         <div class="hero-actions">
-          <a href="#comic" class="pixel-btn primary lg">Watch Comic Story</a>
-          <a href="#characters" class="pixel-btn secondary">Meet the Cast</a>
+          <a href="#trailer" class="pixel-btn primary lg">Watch Launch Trailer</a>
+          <a href="#comic" class="pixel-btn secondary">Animated Comic</a>
         </div>
         <div class="proof-strip" aria-label="Game highlights">
           <span>13 Stages</span>
@@ -169,6 +180,36 @@
           <div class="hero-card-bar">
             <span>AETHER COLONY • HANGAR BAY 01</span>
             <span class="live-chip"><i aria-hidden="true"></i> READY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL LAUNCH TRAILER SECTION -->
+    <section id="trailer" class="section trailer-section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow gold">OFFICIAL TEASER • 0:26 WITH SOUND</div>
+          <h2>Watch the Launch Trailer</h2>
+          <p>Turn your sound on for the narrated story of Aether Colony, Overlord Vexus, and the five bosses standing between Kael and home.</p>
+        </div>
+
+        <div class="trailer-shell">
+          <div class="trailer-frame">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/trailer-poster.jpg"
+              aria-label="STARFALL WING Official Launch Trailer"
+            >
+              <source src="assets/trailer.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="trailer-bar">
+            <span>STARFALL WING • CHAPTER 1 TRAILER</span>
+            <span class="trailer-tag">HD 1280×720 • 0:26</span>
           </div>
         </div>
       </div>
