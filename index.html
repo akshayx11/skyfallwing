@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>STARFALL WING — Pixel Space Shooter &amp; Story Archive</title>
+  <meta name="description" content="Explore STARFALL WING — coming soon on Poki. Meet the crew of Aether Colony, discover the 5 war sectors, and watch the animated comic prologue." />
+  <meta property="og:title" content="STARFALL WING — Coming Soon on Poki" />
+  <meta property="og:description" content="Five stolen relays. One last ship. Fly 13 arcade stages, battle 5 bosses, and read the animated comic story of Aether Colony." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akshayx11.github.io/skyfallwing/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23060916'/%3E%3Crect x='7' y='1' width='2' height='12' fill='%2338e8ff'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23e8f6ff'/%3E%3Crect x='2' y='8' width='12' height='3' fill='%2338e8ff'/%3E%3Crect x='7' y='12' width='2' height='3' fill='%23ffd447'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Compact Floating Top Navigation -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand" aria-label="Starfall Wing Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>STARFALL WING</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a href="#comic" data-nav>Comic</a>
+        <a href="#worlds" data-nav>Worlds</a>
+        <a href="#characters" data-nav>Cast</a>
+        <a href="#faq" data-nav>FAQ</a>
+        <a href="#coming-soon" class="nav-cta">On Poki Soon</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-height Mobile Navigation Panel -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#comic">Animated Comic</a>
+    <a href="#worlds">Worlds &amp; Sectors</a>
+    <a href="#characters">Crew &amp; Bosses</a>
+    <a href="#features">Game Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="#coming-soon" class="pixel-btn primary">Coming Soon on Poki</a>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="top" class="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="eyebrow">COMING SOON EXCLUSIVELY ON POKI • CHAPTER 1</div>
+        <h1 class="hero-title">Five stolen relays.<br />One last ship.</h1>
+        <p class="hero-sub">
+          Pilot Starfall Wing across 13 pixel arcade stages, defeat Overlord Vexus and his fleet, and bring light back to Aether Colony.
+        </p>
+        <div class="hero-actions">
+          <a href="#comic" class="pixel-btn primary lg">Watch Comic Story</a>
+          <a href="#characters" class="pixel-btn secondary">Meet the Cast</a>
+        </div>
+        <div class="proof-strip" aria-label="Game highlights">
+          <span>13 Stages</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>5 Bosses</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>12 Medals</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Desktop &amp; Mobile</span>
+        </div>
+
+        <div class="hero-stage-card" aria-label="Live Starfall Wing animated preview">
+          <canvas id="hero-ship-canvas" width="320" height="128" role="img" aria-label="Starfall Wing flying above Aether Colony with glowing Starlight Relays"></canvas>
+          <div class="hero-card-bar">
+            <span>AETHER COLONY • HANGAR BAY 01</span>
+            <span class="live-chip"><i aria-hidden="true"></i> READY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED COMIC STORY SECTION -->
+    <section id="comic" class="section comic-section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow gold">ISSUE #1 • ANIMATED PROLOGUE</div>
+          <h2>The Stolen Light</h2>
+          <p>Press play to watch how the war began with live pixel animation, talking portraits, and optional retro voice blips.</p>
+        </div>
+
+        <div class="comic-stage-shell">
+          <div class="comic-toolbar">
+            <div class="comic-controls">
+              <button id="comic-prev" class="pixel-btn ghost sm" type="button" aria-label="Previous comic panel">Prev</button>
+              <button id="comic-play" class="pixel-btn primary sm" type="button">Pause</button>
+              <button id="comic-next" class="pixel-btn ghost sm" type="button" aria-label="Next comic panel">Next</button>
+            </div>
+            <div class="comic-meta-tools">
+              <span id="comic-counter" class="comic-counter">PANEL 1 / 5</span>
+              <button id="comic-sound" class="pixel-btn secondary sm" type="button" aria-pressed="false">SFX: OFF</button>
+            </div>
+          </div>
+
+          <article class="comic-viewer" aria-live="polite">
+            <div class="comic-screen-wrap">
+              <canvas id="comic-main-canvas" width="360" height="204" role="img" aria-label="Animated comic panel showing the story of Starfall Wing"></canvas>
+              <div id="comic-sfx-badge" class="comic-sfx hidden" aria-hidden="true">ZAP!</div>
+              <div id="comic-caption-badge" class="comic-caption">01 • THE GOLDEN AGE</div>
+              <div class="comic-progress-track">
+                <div id="comic-progress-fill" class="comic-progress-fill"></div>
+              </div>
+            </div>
+            <div class="comic-bubble-box">
+              <div class="bubble-speaker">
+                <canvas id="comic-speaker-portrait" width="44" height="44" aria-hidden="true"></canvas>
+                <div>
+                  <div id="comic-speaker-name" class="speaker-name">NARRATOR</div>
+                  <div id="comic-speaker-role" class="speaker-role">AETHER ARCHIVE</div>
+                </div>
+              </div>
+              <p id="comic-bubble-text" class="comic-bubble-text"></p>
+            </div>
+          </article>
+
+          <!-- Clickable animated thumbnail strip -->
+          <div id="comic-thumbs" class="comic-thumbs" role="tablist" aria-label="Select comic panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANDATORY WORD-BY-WORD TAGLINE REVEAL SECTION -->
+    <section class="section tagline-section">
+      <div class="container">
+        <p id="tagline-reveal" class="tagline-reveal">
+          Every stolen light left the colony darker.
+          One crew stayed behind to fly it all back home.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORLDS & PLACES ATLAS -->
+    <section id="worlds" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">STAR MAP • HOME &amp; SECTORS</div>
+          <h2>Places of the War</h2>
+          <p>From the fading dome of Aether Colony to Overlord Vexus&apos;s Void Citadel, every sector hides a different hazard and stolen Starlight Relay.</p>
+        </div>
+
+        <div id="world-grid" class="world-grid"></div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS: HEROES & BOSSES -->
+    <section id="characters" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">STAR-COM DOSSIER • TAP TO TALK</div>
+          <h2>Heroes &amp; Bosses</h2>
+          <p>Meet the three defenders of Aether Colony and the five war machines standing between them and the Starlight Core.</p>
+        </div>
+
+        <div class="cast-group">
+          <h3 class="cast-group-title cyan">The Starfall Crew</h3>
+          <div id="hero-cast-grid" class="cast-grid crew-cols"></div>
+        </div>
+
+        <div class="cast-group">
+          <h3 class="cast-group-title danger">Vexus &amp; His Fleet</h3>
+          <div id="boss-cast-grid" class="cast-grid boss-cols"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME FEATURES & HOW IT WORKS -->
+    <section id="features" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow gold">ARCADE LOOP • BUILT FOR ANY DEVICE</div>
+          <h2>What You Play</h2>
+          <p>No installs and no logins. Open the browser build and fly straight into a 3 step training run.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feat-num">01</div>
+            <h3>Fly &amp; Auto Fire</h3>
+            <p>Steer with WASD, Arrow keys, or direct touch drag on phones. Auto fire stays on so you focus on dodging and positioning.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feat-num">02</div>
+            <h3>Upgrade in the Hangar</h3>
+            <p>Collect coins across every wave to upgrade Blasters, Fire Rate, Hull Shield, Coin Magnet, and autonomous Wingman Drones.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feat-num">03</div>
+            <h3>Break 5 Bosses</h3>
+            <p>Each boss brings unique patterns: twin plasma beams, magma spirals, prism shields, frost waves, and a 3 phase vortex nexus.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feat-num">04</div>
+            <h3>Chase Medals &amp; Loop+</h3>
+            <p>Replay cleared bosses directly in Boss Only mode, unlock 12 challenge medals, and conquer harder Loop+ runs after Chapter 1.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section reveal">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <div class="eyebrow">PILOT BRIEFING</div>
+          <h2>Questions &amp; Answers</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Where can I play Starfall Wing?</summary>
+            <p>Starfall Wing is launching exclusively on Poki. Once live, you can play directly in your browser with zero downloads or accounts required.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Starfall Wing work on phones and tablets?</summary>
+            <p>Yes. It adapts cleanly to portrait and landscape screens with smooth drag steering and thumb friendly Special buttons.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How many stages and bosses are in Chapter 1?</summary>
+            <p>Chapter 1 includes 13 stages across 5 sectors: 5 major boss fights (Stages 1, 4, 7, 10, and 13) with 2 patrol stages between each boss.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is Loop+ mode?</summary>
+            <p>After defeating Overlord Vexus in Stage 13, Loop+ unlocks. It replays all 13 stages with tougher enemies, stronger bosses, and bigger coin and score rewards.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I fight just the bosses after beating them?</summary>
+            <p>Yes. Once a boss stage is cleared, toggle Boss Only mode on the sector picker to jump straight into a rematch.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will there be a Phase 2 story?</summary>
+            <p>Yes. The ending of Chapter 1 teases a mysterious Deep Space signal waking beyond the Void Citadel, leaving the door open for Phase 2.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="coming-soon" class="section final-cta reveal">
+      <div class="container final-cta-inner">
+        <div class="poki-badge">COMING SOON ON POKI</div>
+        <h2>Ready to fly for Aether Colony?</h2>
+        <p>Starfall Wing is launching exclusively on Poki — built for desktop and mobile browsers with Flight Training, a free first Hangar upgrade, and all 5 Starlight Relays to reclaim.</p>
+        <div class="hero-actions">
+          <a href="#comic" class="pixel-btn primary lg">Replay Animated Comic</a>
+          <a href="#worlds" class="pixel-btn secondary">Explore Worlds</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <div class="footer-brand">STARFALL WING</div>
+        <div class="footer-sub">Chapter 1: The Stolen Light • Coming soon on Poki</div>
+      </div>
+      <div class="footer-links">
+        <a href="#comic">Comic</a>
+        <a href="#worlds">Worlds</a>
+        <a href="#characters">Cast</a>
+        <a href="https://github.com/akshayx11/skyfallwing" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="site.js"></script>
+</body>
+</html>
