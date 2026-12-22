@@ -103,33 +103,65 @@ function imgReady(img) {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Tiny optional retro synth for the animated comic & character cards
+// Soft warm retro synth matching the game's low-pass filtered voice blips
 let audioCtx = null;
+let audioInput = null;
 let comicSoundOn = false;
+
+function ensureAudioChain() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+    const warmth = audioCtx.createBiquadFilter();
+    warmth.type = 'lowpass';
+    warmth.frequency.value = 1800;
+    warmth.Q.value = 0.5;
+
+    const compressor = audioCtx.createDynamicsCompressor();
+    compressor.threshold.value = -12;
+    compressor.knee.value = 14;
+    compressor.ratio.value = 4;
+    compressor.attack.value = 0.008;
+    compressor.release.value = 0.14;
+
+    const master = audioCtx.createGain();
+    master.gain.value = 0.65;
+
+    audioInput = audioCtx.createGain();
+    audioInput.gain.value = 1;
+    audioInput.connect(warmth);
+    warmth.connect(compressor);
+    compressor.connect(master);
+    master.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioInput;
+}
 
 function playBlip(profile = {}, seed = 1) {
   if (!comicSoundOn) return;
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audioCtx = new AC();
-  }
-  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  const dest = ensureAudioChain();
+  if (!dest) return;
   const now = audioCtx.currentTime;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
-  const ratios = [0.92, 1.0, 1.08, 1.15, 1.24];
+  const ratios = [0.92, 1.0, 1.08, 1.14, 1.22];
   const base = (profile.base || 280) * ratios[(seed * 13) % ratios.length];
-  osc.type = profile.wave || 'triangle';
-  osc.frequency.setValueAtTime(base, now);
-  osc.frequency.exponentialRampToValueAtTime(Math.max(40, base * (profile.glide || 1.02)), now + 0.055);
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.linearRampToValueAtTime(0.09, now + 0.008);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+  // Soften harsh square/sawtooth waves so blips feel warm and ear-friendly
+  const rawWave = profile.wave || 'triangle';
+  osc.type = rawWave === 'sawtooth' ? 'triangle' : rawWave === 'square' ? 'triangle' : rawWave;
+  const dur = rawWave === 'sawtooth' ? 0.068 : 0.056;
+  const peak = base > 520 ? 0.045 : 0.065;
+  osc.frequency.setValueAtTime(Math.max(55, base), now);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(48, base * (profile.glide || 1.02)), now + dur);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(peak, now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.012);
   osc.connect(gain);
-  gain.connect(audioCtx.destination);
+  gain.connect(dest);
   osc.start(now);
-  osc.stop(now + 0.065);
+  osc.stop(now + dur + 0.02);
 }
 
 // ---------------------------------------------------------------------------
@@ -907,7 +939,7 @@ function tick(now) {
       lastTypedLen = typedLen;
       comicBubbleText.textContent = activePanel.text.slice(0, typedLen);
       const ch = CHARACTERS[activePanel.speaker] || CHARACTERS.nova;
-      if (typedLen % 3 === 1 && /[a-zA-Z0-9]/.test(activePanel.text[typedLen - 1] || '')) {
+      if (typedLen % 4 === 1 && /[a-zA-Z0-9]/.test(activePanel.text[typedLen - 1] || '')) {
         playBlip(ch.voice, typedLen);
       }
     }
