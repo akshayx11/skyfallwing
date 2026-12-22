@@ -1,0 +1,21 @@
+{
+  "name": "STARFALL WING",
+  "short_name": "STARFALL",
+  "description": "Pixel arcade space shooter set in Aether Colony. Watch the animated comic prologue and meet the crew and bosses.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060916",
+  "theme_color": "#060916",
+  "icons": [
+    {
+      "src": "assets/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
