@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://akshayx11.github.io/starfallwing/sitemap.xml
+Sitemap: https://starfallwing.akshaygupta.me/sitemap.xml
