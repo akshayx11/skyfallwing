@@ -197,7 +197,7 @@
         <div class="trailer-shell">
           <div class="trailer-frame">
             <video
-              controls
+              id="trailer-video"
               playsinline
               preload="metadata"
               poster="assets/trailer-poster.jpg"
@@ -206,10 +206,14 @@
               <source src="assets/trailer.mp4" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
+            <button id="trailer-play-btn" class="trailer-play-btn" type="button" aria-label="Play Launch Trailer">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="7,4 20,12 7,20" fill="#031521" />
+              </svg>
+            </button>
           </div>
           <div class="trailer-bar">
             <span>STARFALL WING • CHAPTER 1 TRAILER</span>
-            <span class="trailer-tag">HD 1280×720 • 0:26</span>
           </div>
         </div>
       </div>
@@ -403,7 +407,7 @@
         <a href="#comic">Comic</a>
         <a href="#worlds">Worlds</a>
         <a href="#characters">Cast</a>
-        <a href="https://github.com/akshayx11/starfallwing" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://starfallwing.akshaygupta.me/">starfallwing.akshaygupta.me</a>
       </div>
     </div>
   </footer>

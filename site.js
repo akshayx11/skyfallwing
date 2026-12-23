@@ -165,8 +165,26 @@ function playBlip(profile = {}, seed = 1) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Mobile Navigation & Active Section Highlight
+// 1. Mobile Navigation & Trailer Play Button
 // ---------------------------------------------------------------------------
+const trailerVideo = document.getElementById('trailer-video');
+const trailerPlayBtn = document.getElementById('trailer-play-btn');
+if (trailerVideo && trailerPlayBtn) {
+  const startTrailer = () => {
+    trailerPlayBtn.classList.add('hidden');
+    trailerVideo.setAttribute('controls', 'controls');
+    trailerVideo.play().catch(() => {});
+  };
+  trailerPlayBtn.addEventListener('click', startTrailer);
+  trailerVideo.addEventListener('play', () => {
+    trailerPlayBtn.classList.add('hidden');
+    trailerVideo.setAttribute('controls', 'controls');
+  });
+  trailerVideo.addEventListener('ended', () => {
+    trailerVideo.removeAttribute('controls');
+    trailerPlayBtn.classList.remove('hidden');
+  });
+}
 const navToggle = document.getElementById('nav-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
 
